@@ -135,3 +135,7 @@ go build -o harnesscheck .
 ```
 
 CI runs this on Linux, Windows and macOS, checks that the safe example exits 0 and the risky example exits 1, and keeps the SARIF as an artifact.
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
