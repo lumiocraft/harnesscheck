@@ -1,0 +1,56 @@
+# Reconstructed from the public example examples/headless-agent/cordis.yml in
+# deepseek-ai/deepseek-harness (commit 47f94385), trimmed. Indentation was
+# restored by hand because the page it was read from drops it.
+- id: settings
+  name: '@deepseek-ai/dsh-settings-file'
+
+# Credential store, owner-only file
+- id: credentials
+  name: '@deepseek-ai/dsh-credentials-local'
+
+- id: llm-deepseek
+  name: '@deepseek-ai/dsh-llm-deepseek'
+  config:
+    thinking: enabled
+    reasoningEffort: max
+    models:
+      - id: deepseek-v4-pro
+        contextWindow: 128000
+      - id: deepseek-v4-flash
+        contextWindow: 128000
+
+- id: subprocess
+  name: '@deepseek-ai/dsh-subprocess-local'
+
+- id: bash
+  name: '@deepseek-ai/dsh-bash-local'
+  config:
+    timeoutMs: 60000
+
+- id: agent-spine
+  name: '@deepseek-ai/dsh-agent-spine-demo'
+  config:
+    agents:
+      - id: main
+        provider: deepseek-official
+        # Stays on flash
+        model: deepseek-v4-flash
+        cwd: !!js process.cwd()
+        workspaceContext:
+          maxBytes: 65536
+        persona: |
+          You are headless-agent, a coding assistant powered by the {{model}} model.
+
+          Verify your work by running the code or tests. Keep answers brief and
+          factual.
+
+- id: persistence
+  name: '@deepseek-ai/dsh-session-persistence-jsonl'
+  config:
+    root: './.sessions'
+    compression: !!js "process.env.DSH_SNAPSHOT === undefined ? 'zstd' : 'none'"
+
+- id: fs-local
+  name: '@deepseek-ai/dsh-fs-local'
+  config:
+    cwd: !!js process.cwd()

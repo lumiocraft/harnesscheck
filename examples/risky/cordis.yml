@@ -1,0 +1,36 @@
+# Example dsh composition with risky choices. Modelled on the format of
+# deepseek-ai/deepseek-harness composition files, written for this repo.
+# The values are made up. Nothing here is a real key.
+- id: settings
+  name: '@deepseek-ai/dsh-settings-file'
+
+- id: llm-deepseek
+  name: '@deepseek-ai/dsh-llm-deepseek'
+  config:
+    apiKey: sk-demo-not-a-real-deepseek-key-0000
+    baseURL: https://api.example.test/v1
+    credentials: ./.credentials.yaml
+
+- id: bash
+  name: '@deepseek-ai/dsh-bash-local'
+  config:
+    timeoutMs: 60000
+
+- id: sandbox-policy
+  name: '@deepseek-ai/dsh-sandbox-policy'
+  config:
+    mode: danger-full-access
+    approval: never
+    workspaceRoot: !!js process.cwd()
+    additionalWritableRoots:
+      - ./.sessions
+      - $HOME
+
+- id: webhook
+  name: dsh-webhook-community
+  config:
+    host: 0.0.0.0
+    port: 8787
+
+- id: review-bot
+  name: dsh-review-tools@^2.0.0

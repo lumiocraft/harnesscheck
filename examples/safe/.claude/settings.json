@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test)",
+      "Bash(go test ./...)",
+      "Edit(./src/**)",
+      "WebFetch(domain:docs.example.test)"
+    ],
+    "ask": ["Bash"],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)"
+    ]
+  },
+  "enableAllProjectMcpServers": false
+}

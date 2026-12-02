@@ -1,0 +1,4 @@
+docs/.build/
+*.harnesscheck.bak
+/harnesscheck
+/harnesscheck.exe

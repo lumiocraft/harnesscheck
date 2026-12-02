@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "files": {
+      "command": "npx",
+      "args": ["-y", "@example/files-mcp"]
+    },
+    "notes": {
+      "command": "uvx",
+      "args": ["notes-mcp"]
+    },
+    "search": {
+      "type": "http",
+      "url": "http://search.example.test/mcp",
+      "headers": { "Authorization": "Bearer demo-not-a-real-bearer-0000" }
+    },
+    "runner": {
+      "command": "sh",
+      "args": ["-c", "node ./server.js --port 8123"]
+    }
+  }
+}

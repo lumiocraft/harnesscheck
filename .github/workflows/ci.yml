@@ -1,0 +1,33 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
+      - run: go vet ./...
+      - run: go test ./...
+      - run: go build -o harnesscheck .
+      - name: Safe example must pass
+        shell: bash
+        run: ./harnesscheck scan examples/safe
+      - name: Risky example must fail with exit code 1
+        shell: bash
+        run: |
+          set +e
+          ./harnesscheck scan -format sarif -o risky.sarif examples/risky
+          code=$?
+          test "$code" -eq 1 || { echo "expected exit 1, got $code"; exit 1; }
+      - name: Upload SARIF (Linux only)
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: risky-example-sarif
+          path: risky.sarif

@@ -1,0 +1,32 @@
+# Example dsh composition with careful choices. Written for this repo.
+- id: settings
+  name: '@deepseek-ai/dsh-settings-file'
+
+- id: llm-deepseek
+  name: '@deepseek-ai/dsh-llm-deepseek'
+  config:
+    apiKeyEnv: DEEPSEEK_API_KEY
+    thinking: enabled
+
+- id: bash
+  name: '@deepseek-ai/dsh-bash-local'
+  config:
+    timeoutMs: 60000
+
+- id: sandbox-policy
+  name: '@deepseek-ai/dsh-sandbox-policy'
+  config:
+    mode: workspace-write
+    approval: ask
+    additionalWritableRoots:
+      - ./.sessions
+
+- id: webhook
+  name: '@deepseek-ai/dsh-webhook-github'
+  config:
+    host: 127.0.0.1
+    port: 8787
+    secretEnv: GITHUB_WEBHOOK_SECRET
+
+- id: review-bot
+  name: dsh-review-tools@2.0.1
