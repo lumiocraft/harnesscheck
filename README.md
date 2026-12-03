@@ -4,6 +4,22 @@ A security linter for AI coding agent configs. It reads the settings, MCP server
 
 One static binary. No network calls, no telemetry, no dependencies beyond Go. It only reads files, and `-fix` is a preview unless you add `-apply`. MIT licence.
 
+## Start here
+
+1. Install it with Go 1.21 or newer:
+
+   ```sh
+   go install github.com/lumiocraft/harnesscheck@latest
+   ```
+
+2. Scan the agent config on this machine:
+
+   ```sh
+   harnesscheck scan .
+   ```
+
+3. It prints a risk score and the findings behind it. `-fix` previews changes; nothing is written unless you add `-apply`.
+
 ## The problem
 
 Agent harnesses grant power through a pile of small config files: an allow list, a few hooks, some MCP servers started with `npx`, an API key in `env`. Nobody sees the sum. One line like `"Bash"` in the allow list means the agent can run any command with no prompt, and any command can read a secret and post it somewhere. Real config on a developer machine tends to look like this (demo values, none are real secrets):
